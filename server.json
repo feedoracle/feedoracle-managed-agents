@@ -1,26 +1,15 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.feedoracle/compliance-agent",
+  "name": "io.feedoracle/compliance",
   "title": "FeedOracle Compliance Agent",
   "description": "MiCA compliance evidence, stablecoin risk, macro regime, agent governance. 79 tools.",
-  "version": "1.0.0",
+  "version": "3.0.0",
   "repository": {
     "url": "https://github.com/feedoracle/feedoracle-managed-agents",
     "source": "github"
   },
   "websiteUrl": "https://feedoracle.io",
   "remotes": [
-    {
-      "type": "sse",
-      "url": "https://feedoracle.io/mcp/sse"
-    },
-    {
-      "type": "sse",
-      "url": "https://feedoracle.io/mcp/risk/sse"
-    },
-    {
-      "type": "sse",
-      "url": "https://feedoracle.io/mcp/macro/sse"
-    }
+    {"type": "sse", "url": "https://feedoracle.io/mcp/sse"}
   ]
 }
