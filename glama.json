@@ -1,0 +1,12 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "maintainers": ["feedoracle"],
+  "name": "FeedOracle Compliance Agent",
+  "description": "Autonomous regulatory intelligence for digital assets via Claude Managed Agents. 5 MCP servers, 79 tools: MiCA compliance evidence, stablecoin risk scoring, macroeconomic regime detection, AI agent governance (AgentGuard), Bitcoin data.",
+  "tags": ["compliance", "mica", "stablecoin", "risk", "macro", "governance", "managed-agents", "mcp", "defi", "rwa"],
+  "homepage": "https://feedoracle.io",
+  "remote": {
+    "url": "https://feedoracle.io/mcp/",
+    "transport": "http"
+  }
+}

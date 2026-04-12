@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.feedoracle/compliance-agent",
+  "title": "FeedOracle Compliance Agent",
+  "description": "Autonomous regulatory intelligence for digital assets. MiCA compliance evidence, stablecoin risk scoring, macroeconomic regime detection, and AI agent governance via 5 MCP servers (79 tools). Works with Claude Managed Agents.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/feedoracle/feedoracle-managed-agents",
+    "source": "github"
+  },
+  "websiteUrl": "https://feedoracle.io",
+  "remotes": [
+    {
+      "transportType": "http",
+      "url": "https://feedoracle.io/mcp/"
+    },
+    {
+      "transportType": "sse",
+      "url": "https://feedoracle.io/mcp/risk/sse"
+    },
+    {
+      "transportType": "sse",
+      "url": "https://feedoracle.io/mcp/macro/sse"
+    },
+    {
+      "transportType": "http",
+      "url": "https://feedoracle.io/guard/mcp/"
+    },
+    {
+      "transportType": "http",
+      "url": "https://tooloracle.io/btc/mcp/"
+    }
+  ]
+}
