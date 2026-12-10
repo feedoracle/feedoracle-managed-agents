@@ -9,13 +9,13 @@ FeedOracle provides the **compliance evidence layer** for Claude's new [Managed 
 
 | MCP Server | Endpoint | Tools | What it does |
 |---|---|---|---|
-| **Compliance** | `feedoracle.io/mcp/` | 26 | MiCA status, evidence packs, peg deviation, reserves, compliance pre-flight |
+| **Compliance** | `feedoracle.io/mcp/` | 33 | MiCA status, evidence packs, peg deviation, reserves, compliance pre-flight |
 | **Risk** | `feedoracle.io/mcp/risk/sse` | 13 | 7-signal stablecoin risk scoring, custody risk, DEX liquidity |
-| **Macro** | `feedoracle.io/mcp/macro/sse` | 13 | Macro regime, Fed watch, yield curve, VIX, recession probability |
-| **AgentGuard** | `feedoracle.io/guard/mcp/` | 17 | Audit logging, KYA identity, policy enforcement, secret detection |
+| **Macro** | `feedoracle.io/mcp/macro/` | 31 | Macro regime, Fed watch, yield curve, VIX, recession probability |
+| **AgentGuard** | `feedoracle.io/guard/mcp/` | — | Retired (HTTP 404); kept for reference |
 | **Bitcoin** | `tooloracle.io/btc/mcp/` | 10 | BTC price, blocks, transactions, mempool, fees, halving |
 
-**Total: 79 tools** available to your agent. No API keys needed.
+Tool counts from live `tools/list` (2026-12-10). Tools are classed FREE / PAID / HOLD per tool; HOLD tools answer `tool_unavailable`. No API keys needed for free tools.
 
 ## Quickstart (bash)
 
@@ -77,8 +77,7 @@ curl https://api.anthropic.com/v1/agents \
     "mcp_servers": [
       {"type": "url", "url": "https://feedoracle.io/mcp/", "name": "feedoracle-compliance"},
       {"type": "url", "url": "https://feedoracle.io/mcp/risk/sse", "name": "feedoracle-risk"},
-      {"type": "url", "url": "https://feedoracle.io/mcp/macro/sse", "name": "feedoracle-macro"},
-      {"type": "url", "url": "https://feedoracle.io/guard/mcp/", "name": "feedoracle-agentguard"},
+      {"type": "url", "url": "https://feedoracle.io/mcp/macro/", "name": "feedoracle-macro"},
       {"type": "url", "url": "https://tooloracle.io/btc/mcp/", "name": "tooloracle-btc"}
     ]
   }'
@@ -100,23 +99,18 @@ curl https://api.anthropic.com/v1/agents \
 
 ## Adding more MCP servers
 
-FeedOracle/ToolOracle operates **85+ MCP servers** with **860+ tools**. Add any of these to your agent:
+FeedOracle/ToolOracle operate further MCP servers. Add any of these to your agent:
 
 ```json
-{"type": "url", "url": "https://feedoracle.io/mcp/macro/sse", "name": "macro"}
-{"type": "url", "url": "https://tooloracle.io/sol/mcp/", "name": "solana"}
+{"type": "url", "url": "https://feedoracle.io/mcp/macro/", "name": "macro"}
+{"type": "url", "url": "https://tooloracle.io/solana/mcp/", "name": "solana"}
 {"type": "url", "url": "https://tooloracle.io/eth/mcp/", "name": "ethereum"}
 {"type": "url", "url": "https://tooloracle.io/btc/mcp/", "name": "bitcoin"}
-{"type": "url", "url": "https://tooloracle.io/arb/mcp/", "name": "arbitrum"}
+{"type": "url", "url": "https://tooloracle.io/arbitrum/mcp/", "name": "arbitrum"}
 {"type": "url", "url": "https://tooloracle.io/base/mcp/", "name": "base"}
 {"type": "url", "url": "https://tooloracle.io/sui/mcp/", "name": "sui"}
 {"type": "url", "url": "https://tooloracle.io/ton/mcp/", "name": "ton"}
 {"type": "url", "url": "https://tooloracle.io/hedera/mcp/", "name": "hedera"}
-{"type": "url", "url": "https://feedoracle.io/flight/mcp/", "name": "flights"}
-{"type": "url", "url": "https://feedoracle.io/hotel/mcp/", "name": "hotels"}
-{"type": "url", "url": "https://feedoracle.io/jobs/mcp/", "name": "jobs"}
-{"type": "url", "url": "https://feedoracle.io/shop/mcp/", "name": "shopping"}
-{"type": "url", "url": "https://feedoracle.io/news/mcp/", "name": "news"}
 ```
 
 Full catalog: [feedoracle.io](https://feedoracle.io) | [tooloracle.io](https://tooloracle.io)
